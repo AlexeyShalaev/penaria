@@ -37,7 +37,7 @@ jobs:
           echo "::warning::RELEASE_APP_CLIENT_ID is not set: the release pull request is updated with
           GITHUB_TOKEN and CI does not run on it. Close and reopen it before merging."
 
-      - uses: googleapis/release-please-action@45996ed1f6d02564a971a2fa1b5860e934307cf7 # v5.0.0
+      - uses: googleapis/release-please-action@668c1de704f17c706ec89857d41bc761a4835d9a # v5.0.2
         id: release
         with:
           token: ${{ steps.app.outputs.token || github.token }}
@@ -70,7 +70,7 @@ jobs:
           fetch-depth: 0
           token: ${{ steps.app.outputs.token || github.token }}
 
-      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         if: steps.pending.outputs.branch != ''
         with:
           # No cache in a job that writes to the repository: a poisoned cache would reach the release.
